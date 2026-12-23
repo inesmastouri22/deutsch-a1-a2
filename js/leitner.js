@@ -11,6 +11,6 @@ App.leitner = {
     var old = App.store.data.cards[word.key];
     var box = known ? Math.min((old ? old.box : 1) + 1, 4) : 1;
     App.store.data.cards[word.key] = { box: box, due: Date.now() + this.days[box] * 86400000 };
-    App.store.save();
+    App.store.count();
   }
 };
