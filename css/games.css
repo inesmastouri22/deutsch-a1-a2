@@ -1,0 +1,26 @@
+/* Games */
+.tile { padding: .55rem 1rem; border: 2px solid var(--line); border-radius: .4rem; background: var(--page); font-weight: 600; }
+.tile:hover:enabled { border-color: var(--ink); }
+.tile[aria-pressed="true"] { background: var(--sign); border-color: var(--sign-ink); color: var(--sign-ink); }
+.tile:disabled { cursor: default; opacity: .45; }
+.tile.is-right { opacity: 1; border-color: var(--das); color: var(--das); }
+.tile.is-wrong { border-color: var(--die); color: var(--die); }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1rem; max-width: 40rem; }
+.column { display: grid; grid-auto-rows: 1fr; gap: .6rem; }
+.column .tile { padding: .55rem .6rem; min-height: 3.4rem; overflow-wrap: anywhere; }
+.feedback { min-height: 2.6rem; margin-top: .75rem; }
+.line { display: flex; flex-wrap: wrap; gap: .5rem; min-height: 4.1rem; max-width: 40rem; padding: .5rem 0; margin-bottom: 1.25rem; border-bottom: 3px solid var(--ink); }
+.line .tile:disabled { opacity: 1; }
+.line.is-right { border-color: var(--das); } .line.is-wrong { border-color: var(--die); }
+.button:disabled { opacity: .4; cursor: default; }
+label { display: block; margin-bottom: .4rem; }
+input { font: 600 1.4rem/1.3 var(--sign-font); width: 100%; max-width: 26rem; padding: .6rem .8rem; color: var(--ink); background: var(--page); border: 2px solid var(--ink); border-radius: .4rem; }
+input.is-right { border-color: var(--das); } input.is-wrong { border-color: var(--die); }
+.keys { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.keys .tile { padding: .3rem .75rem; }
+
+/* Daily goal */
+progress { appearance: none; display: block; width: 100%; max-width: 40rem; height: 1rem; margin-bottom: .5rem; border: 2px solid var(--ink); border-radius: .4rem; overflow: hidden; background: transparent; }
+progress::-webkit-progress-bar { background: transparent; }
+progress::-webkit-progress-value { background: var(--sign); }
+progress::-moz-progress-bar { background: var(--sign); }
