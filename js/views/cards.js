@@ -18,6 +18,8 @@ App.addView({
   path: "deck",
   render: function (box, id) {
     var deck = App.decks.filter(function (d) { return d.id === id; })[0];
+    var special = id === "difficult";
+    if (special) deck = { title: "Schwierige Wörter", words: App.difficultWords("All") };
     if (!deck) { location.hash = "#/cards"; return; }
     var queue = [], flipped = false, germanFirst = true;
 
@@ -64,6 +66,7 @@ App.addView({
         "<p>No words left here today. They come back when it is time to repeat them.</p>" +
         '<p><a class="button" href="#/cards">Choose another deck</a> <button class="button quiet">Practise all ' + deck.words.length + " words</button></p>";
       area.querySelector("button").onclick = function () { start(deck.words); };
+      if (!deck.words.length) area.querySelector("button").remove();
     }
     App.onKey = function (e) {
       if (!queue.length) return;
@@ -71,6 +74,6 @@ App.addView({
       if (flipped && e.key === "1") act("again");
       if (flipped && e.key === "2") act("known");
     };
-    start(App.leitner.due(deck));
+    start(special ? deck.words : App.leitner.due(deck));
   }
 });
