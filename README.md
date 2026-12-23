@@ -2,13 +2,16 @@
 
 A small interactive learning platform for German at level A1 and A2.
 
-**Open it here: https://inesmastouri22.github.io/deutsch-a1-a2/**
+### [Open the platform](https://inesmastouri22.github.io/deutsch-a1-a2/)
+
+### [Open the dashboard](https://inesmastouri22.github.io/deutsch-a1-a2/#/dashboard)
 
 ![Start page](docs/start.png)
 
 ## What is inside
 
 - **Cards:** 170 words in 12 decks, with article, plural and an example sentence. Known words come back after 1, 3 and 7 days.
+- **Dashboard:** answers per day, words learned, best scores and your difficult words. Click a deck or a score to practise it.
 - **Games:** find the pairs, build a sentence, write the word.
 - **Daily goal:** 20 answers a day, and a count of your days in a row.
 - **der die das:** a quiz with the nouns from the cards, and the endings that tell you the article.
@@ -18,6 +21,12 @@ A small interactive learning platform for German at level A1 and A2.
 - **In Österreich:** a deck with Austrian words, such as *der Jänner* and *die Semmel*.
 
 Colours: blue is **der**, red is **die**, green is **das**.
+
+## Dashboard
+
+[![Dashboard with example progress](docs/dashboard.png)](https://inesmastouri22.github.io/deutsch-a1-a2/#/dashboard)
+
+The picture shows example progress. Your own dashboard starts empty and fills up when you practise.
 
 ## Start
 
