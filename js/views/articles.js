@@ -26,7 +26,7 @@ App.addView({
       var questions = App.shuffle(nouns).slice(0, 10).map(function (w) {
         var rule = App.genderRules.filter(function (r) { return r.article === w.article && r.test.test(w.de); })[0];
         return {
-          q: "___ " + w.de, options: ["der", "die", "das"], answer: w.article,
+          key: w.key, q: "___ " + w.de, options: ["der", "die", "das"], answer: w.article,
           why: w.en + ". " + (rule ? "The ending -" + w.de.match(rule.test)[1] + " tells you: " + w.article + "." : w.plural ? "Plural: die " + w.plural + "." : "")
         };
       });

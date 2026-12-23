@@ -18,6 +18,7 @@ App.quiz = function (box, questions, name, again) {
 
   function check(item, chosen) {
     var ok = chosen === item.answer;
+    if (item.key) App.store.result(item.key, ok);
     App.store.count();
     if (ok) right++; else missed.push(item);
     box.querySelectorAll(".option").forEach(function (b, i) {

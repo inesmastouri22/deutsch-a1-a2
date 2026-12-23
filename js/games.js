@@ -117,6 +117,7 @@ App.games.write = function (box, level, again) {
       checked = true;
       var ok = typed.toLowerCase() === answer.toLowerCase();
       if (ok) right++;
+      App.store.result(w.key, ok);
       App.store.count();
       input.readOnly = true;
       input.classList.add(ok ? "is-right" : "is-wrong");

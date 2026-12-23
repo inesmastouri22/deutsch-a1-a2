@@ -9,8 +9,12 @@ App.leitner = {
   due: function (deck) { return deck.words.filter(this.isDue); },
   answer: function (word, known) {
     var old = App.store.data.cards[word.key];
+    App.store.result(word.key, known);
+    App.store.count();
+    // Extra practice before the word is due does not move it up
+    if (known && old && !this.isDue(word)) return;
     var box = known ? Math.min((old ? old.box : 1) + 1, 4) : 1;
     App.store.data.cards[word.key] = { box: box, due: Date.now() + this.days[box] * 86400000 };
-    App.store.count();
+    App.store.save();
   }
 };

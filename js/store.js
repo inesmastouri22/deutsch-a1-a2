@@ -25,7 +25,16 @@ App.store = {
       t = this.data.today = { date: this.day(0), answers: 0, streak: t && t.date === this.day(1) ? t.streak + 1 : 1 };
     }
     t.answers++;
+    if (!this.data.days) this.data.days = {};
+    this.data.days[t.date] = t.answers;
     this.save();
+  },
+  // Remember difficult words: a mistake adds one, a right answer takes one away
+  result: function (key, ok) {
+    var m = this.data.missed || (this.data.missed = {});
+    if (!ok) m[key] = (m[key] || 0) + 1;
+    else if (m[key] > 1) m[key]--;
+    else delete m[key];
   },
   today: function () {
     var t = this.data.today;
