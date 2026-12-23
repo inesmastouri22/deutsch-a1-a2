@@ -1,12 +1,16 @@
 # Deutsch A1 A2
 
-A small learning platform for German at level A1 and A2.
+A small interactive learning platform for German at level A1 and A2.
+
+**Open it here: https://inesmastouri22.github.io/deutsch-a1-a2/**
 
 ![Start page](docs/start.png)
 
 ## What is inside
 
 - **Cards:** 170 words in 12 decks, with article, plural and an example sentence. Known words come back after 1, 3 and 7 days.
+- **Games:** find the pairs, build a sentence, write the word.
+- **Daily goal:** 20 answers a day, and a count of your days in a row.
 - **der die das:** a quiz with the nouns from the cards, and the endings that tell you the article.
 - **Akkusativ and Dativ:** tables, pronouns, prepositions and exercises with an explanation for every answer.
 - **Akkusativ oder Dativ?** The nine prepositions that take both cases.
@@ -17,7 +21,7 @@ Colours: blue is **der**, red is **die**, green is **das**.
 
 ## Start
 
-Download the repository and open `index.html` in a browser. There is nothing to install.
+Use the link above. To use it offline, download the repository and open `index.html` in a browser. There is nothing to install.
 
 Your progress is saved only in your browser. The Listen button uses the German voice of your browser.
 
