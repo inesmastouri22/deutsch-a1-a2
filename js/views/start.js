@@ -17,7 +17,7 @@ App.addView({
       '<p><a class="button" href="#/cards">Learn words</a> <a class="button quiet" href="#/articles">Practise der, die, das</a> <a class="button quiet" href="#/games">Play a game</a></p></section>' +
       '<section><h2>Today</h2><progress max="' + App.store.goal + '" value="' + Math.min(today.answers, App.store.goal) + '" aria-label="Daily goal"></progress><p>' +
       (today.answers >= App.store.goal ? "Goal reached: " + today.answers + " answers. Sehr gut!" : today.answers + " of " + App.store.goal + " answers") +
-      (today.streak ? ", " + today.streak + (today.streak === 1 ? " day" : " days") + " in a row" : "") + "</p></section>" +
+      (today.streak ? ", " + today.streak + (today.streak === 1 ? " day" : " days") + " in a row" : "") + '</p><p><a class="button quiet" href="#/dashboard">Open the dashboard</a></p></section>' +
       '<section><h2>Grammar</h2><ul class="rows">' + App.lessons.map(function (l) {
         var best = App.store.data.best[l.id];
         return '<li><a href="#/' + l.id + '"><span lang="de">' + l.title + "</span><span>" + l.level + (best >= 0 ? ", best score " + best + "%" : "") + "</span></a></li>";
