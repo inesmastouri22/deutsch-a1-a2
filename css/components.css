@@ -1,0 +1,82 @@
+button { font: inherit; color: inherit; cursor: pointer; }
+.button { display: inline-block; font-weight: 600; text-decoration: none; padding: .55rem 1.1rem; border: 2px solid var(--ink); border-radius: .4rem; background: var(--ink); color: var(--page); }
+.button.quiet { background: transparent; color: var(--ink); }
+.link { border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: .2em; }
+
+p > .button { margin: 0 .4rem .6rem 0; }
+
+/* Switch: a row of choices, one is active */
+.switch { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--ink); border-radius: .4rem; overflow: hidden; }
+.switch button { border: 0; background: transparent; padding: .45rem .95rem; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--page); font-weight: 600; }
+.switch button:focus-visible { outline-offset: -5px; }
+
+/* Start page: a town sign that holds a sentence */
+.machine { background: var(--sign); color: var(--sign-ink); padding: 2.75rem clamp(1.25rem, 5vw, 3.25rem) 2.25rem; border-radius: 1rem; box-shadow: inset 0 0 0 6px var(--sign), inset 0 0 0 10px var(--sign-ink); --ink: #000; --page: var(--sign); }
+.sentence { font-size: clamp(2.5rem, 8vw, 5.25rem); margin: 0 0 .75rem; }
+.plate { color: #fff; padding: 0 .22em .06em; border-radius: .14em; }
+.plate.g-der { background: #1257c4; } .plate.g-die { background: #c21f30; } .plate.g-das { background: #12743b; }
+.why { min-height: 3.1em; margin: 0 0 1rem; }
+.switches { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+.intro { margin-top: 2rem; }
+
+/* Lists with one link per row */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rows a { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.rows a span:first-child { font-weight: 600; } .rows a span:last-child { color: var(--soft); text-align: right; }
+.rows a:hover span:first-child { text-decoration: underline; }
+
+/* Decks: a direction sign with distances */
+.signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; align-items: start; margin-top: 1.75rem; }
+.sign { background: var(--sign); color: var(--sign-ink); border-radius: .75rem; padding: 1.5rem 1.6rem 1.2rem; box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 7px var(--sign-ink); }
+.sign h2 { margin: 0 0 .5rem; font-size: 2.25rem; }
+.sign ul { list-style: none; margin: 0; padding: 0; }
+.sign a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; text-decoration: none; padding: .4rem 0; font: 600 1.4rem/1.2 var(--sign-font); }
+.sign a:hover [lang] { text-decoration: underline; }
+.sign a:focus-visible { outline-color: #000; }
+.sign small { display: block; font: 400 1rem/1.4 Barlow, sans-serif; }
+.km { font-variant-numeric: tabular-nums; }
+
+/* One card */
+.card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; width: 100%; max-width: 40rem; min-height: 17rem; padding: 1.5rem; text-align: center; background: var(--panel); border: 2px solid var(--line); border-radius: .75rem; }
+.card.flipped { background: var(--page); border-color: var(--ink); }
+.word { font: 600 clamp(1.75rem, 6vw, 2.75rem)/1.15 var(--sign-font); overflow-wrap: anywhere; }
+.plural, .hint { color: var(--soft); }
+.asked { font-size: 1.25rem; font-weight: 600; }
+.example { font-size: 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; min-height: 3rem; }
+
+/* Finished deck: the German "end of town" sign */
+.town-exit { display: inline-block; font: 600 2.25rem/1.2 var(--sign-font); padding: 1.25rem 2.25rem; margin: .5rem 0 1.5rem; border-radius: .6rem; color: #000;
+  background: linear-gradient(to top right, transparent calc(50% - 4px), #d3202f calc(50% - 3px), #d3202f calc(50% + 3px), transparent calc(50% + 4px)), var(--sign);
+  box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 7px #000; }
+
+/* Quiz */
+.quiz { margin-top: 1.25rem; min-height: 21rem; }
+.question { font: 600 1.9rem/1.3 var(--sign-font); }
+.gap { display: inline-block; min-width: 2.6em; border-bottom: 3px solid currentColor; text-align: center; }
+.nowrap { white-space: nowrap; }
+.options { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.25rem; }
+.option { padding: .55rem 1.15rem; border: 2px solid var(--line); border-radius: .4rem; background: var(--page); font-weight: 600; }
+.option:hover:enabled { border-color: var(--ink); }
+.option:disabled { cursor: default; color: var(--soft); }
+.option.is-right { border-color: var(--das); color: var(--das); }
+.option.is-wrong { border-color: var(--die); color: var(--die); text-decoration: line-through; }
+
+/* Grammar tables */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { padding: .45rem 1.1rem .45rem 0; text-align: left; font-weight: 400; white-space: nowrap; }
+thead th, thead td { color: var(--soft); }
+tbody { border-top: 2px solid var(--line); }
+tr.now th, tr.now td, table.left th { font-weight: 600; }
+.changed { text-decoration: underline; text-underline-offset: .25em; }
+table.left td { white-space: normal; }
+table.left tr { border-bottom: 1px solid var(--line); }
+
+.rules div, .points div { display: grid; grid-template-columns: 11rem 1fr; gap: .25rem 1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.rules div { grid-template-columns: 4rem 1fr; }
+dt { font-weight: 600; } dd { margin: 0; }
+.text { font-size: 1.3rem; line-height: 1.65; }
+.help { padding-left: 1.2rem; }
+@media (max-width: 36rem) { .points div { grid-template-columns: 1fr; } h1 { font-size: 2.25rem; } }
