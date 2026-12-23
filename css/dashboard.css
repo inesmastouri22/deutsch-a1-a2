@@ -1,0 +1,37 @@
+/* Dashboard. One violet hue for progress, because blue, red and green already mean der, die, das. */
+:root { --learned: #4b2fa8; --learning: #9a86e8; }
+@media (prefers-color-scheme: dark) { :root { --learned: #c9bcff; --learning: #7a66cc; } }
+h3 { font: 600 1.3rem/1.2 var(--sign-font); margin: 2.25rem 0 .6rem; }
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; margin: 2.75rem 0 .75rem; }
+h1 + section .chart-head { margin-top: 1rem; }
+.chart-head h2 { margin: 0; }
+.readout { min-height: 1.6em; }
+
+/* Bars for each day */
+.plot { position: relative; display: flex; height: 11rem; border-bottom: 1px solid var(--soft); }
+.day { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 1px; border: 0; background: none; }
+.day span { width: 100%; max-width: 1.5rem; background: var(--learned); border-radius: 4px 4px 0 0; }
+.day:hover, .day:focus-visible { background: var(--panel); outline-offset: -3px; }
+.goal { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--soft); pointer-events: none; }
+.goal span { position: absolute; right: 0; bottom: 2px; font-size: 1rem; line-height: 1.2; color: var(--soft); background: var(--page); padding: 0 0 0 .4rem; }
+.plot { margin-top: 2rem; }
+.ticks { display: flex; font-size: 1rem; color: var(--soft); }
+.ticks span { flex: 1; min-width: 0; text-align: center; white-space: nowrap; }
+
+/* Bars for words */
+.stack { display: flex; gap: 2px; height: 1rem; border-radius: 4px; overflow: hidden; }
+.stack span { flex-basis: 0; }
+.stack span[style="flex-grow:0"] { display: none; }
+.s-learned { background: var(--learned); } .s-learning { background: var(--learning); } .s-fresh { background: var(--line); }
+.total { font: 600 1.9rem/1.2 var(--sign-font); margin-bottom: .75rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; padding: 0; margin: .75rem 0; }
+.key { display: inline-block; width: .85rem; height: .85rem; border-radius: 3px; margin-right: .5rem; }
+.bars { list-style: none; margin: 0 0 .75rem; padding: 0; }
+.bars a { display: grid; grid-template-columns: 12rem 1fr 5.5rem; align-items: center; gap: 1rem; padding: .4rem 0; text-decoration: none; }
+.bars a:hover { background: var(--panel); }
+.bars a:hover .name { text-decoration: underline; }
+.value { text-align: right; font-variant-numeric: tabular-nums; }
+.row { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.row > span:first-child { font-weight: 600; } .row > span:last-child { color: var(--soft); text-align: right; }
+.after { margin-top: 1rem; }
+@media (max-width: 36rem) { .bars a { grid-template-columns: 1fr auto; gap: .2rem 1rem; } .bars .stack { grid-column: 1 / -1; grid-row: 2; } }
