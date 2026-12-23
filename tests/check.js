@@ -39,5 +39,10 @@ App.lessons.forEach(l => l.exercises.forEach(e => {
 }));
 App.texts.forEach(t => t.questions.forEach(q => need(q[1][q[2]], t.id + ": no right answer: " + q[0])));
 
+App.sentences.forEach(s => {
+  need(["A1", "A2"].includes(s[0]) && s[1] && s[2], "sentence is not complete: " + s[1]);
+  need(/[.?!]$/.test(s[1]), "sentence needs a full stop or question mark: " + s[1]);
+});
+
 if (problems.length) { console.log(problems.join("\n")); process.exit(1); }
-console.log("OK: " + words + " words, " + exercises + " exercises, " + App.texts.length + " texts");
+console.log("OK: " + words + " words, " + exercises + " exercises, " + App.sentences.length + " sentences, " + App.texts.length + " texts");
